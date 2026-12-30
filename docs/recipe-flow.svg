@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="810" viewBox="0 0 960 810" role="img" aria-labelledby="title desc">
+  <title id="title">How a sample recipe reaches the screen</title>
+  <desc id="desc">The Next.js server reads five text files with the catalog module. Browser search uses summaries. Opening a recipe requests the full card by its URL. The original text and the favorite button take separate paths. Favorites use browser storage.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path fill="#087371" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <style>
+      text{font:18px Arial,sans-serif;fill:#274e50}
+      .heading{font:bold 35px Georgia,serif;fill:#0a4043}
+      .label{font:bold 14px Arial,sans-serif;letter-spacing:2px;fill:#00696b}
+      .title{font:bold 22px Arial,sans-serif;fill:#0a4043}
+      .path{font:16px Menlo,Consolas,monospace;fill:#00696b}
+      .flow{stroke:#087371;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="810" fill="#fffaf0" rx="24"/>
+  <text x="38" y="44" class="label">01  /  WORKING PROTOTYPE</text>
+  <text x="36" y="92" class="heading">How a recipe reaches the screen</text>
+  <g transform="translate(866 62)" fill="none" stroke="#007978" stroke-width="4" stroke-linecap="round">
+    <path d="M-24 4a24 24 0 0 1 48 0" fill="#ffa680" stroke="none"/>
+    <path d="M-35 5h70M-28 16q7-5 14 0t14 0 14 0 14 0M-16 27h32"/>
+    <path d="M0-37v8M-29-25l6 6M29-25l-6 6" stroke="#ff4d00"/>
+  </g>
+  <rect x="36" y="126" width="330" height="133" rx="16" fill="#fff" stroke="#b7d7d1"/>
+  <text x="58" y="163" class="title">Five sample files</text>
+  <text x="58" y="195" class="path">fixtures/chicken.txt</text>
+  <text x="58" y="229">Text, amounts and steps</text>
+  <path class="flow" d="M367 192H433"/>
+  <rect x="440" y="126" width="484" height="133" rx="16" fill="#d9eeee"/>
+  <text x="464" y="163" class="title">Next.js builds the catalog</text>
+  <text x="464" y="195" class="path">lib/catalog.ts</text>
+  <text x="464" y="229">Adds nicknames, dates, folders and categories.</text>
+  <path class="flow" d="M553 259V292H241V345"/>
+  <path class="flow" d="M728 259V345"/>
+  <text x="258" y="322" class="label">SUMMARIES</text>
+  <text x="746" y="322" class="label">FULL CARD</text>
+  <rect x="36" y="352" width="411" height="150" rx="16" fill="#fff" stroke="#b7d7d1"/>
+  <text x="58" y="389" class="title">Search and browse</text>
+  <text x="58" y="421" class="path">app/catalog-view.tsx</text>
+  <text x="58" y="454">Home, categories and favorites</text>
+  <text x="58" y="479">share one list in the browser.</text>
+  <path class="flow" d="M447 427H507"/>
+  <rect x="514" y="352" width="410" height="150" rx="16" fill="#fff" stroke="#b7d7d1"/>
+  <text x="536" y="389" class="title">Open Lemon Roast Chicken</text>
+  <text x="536" y="421" class="path">app/recipes/[id]/page.tsx</text>
+  <text x="536" y="454">The page looks up the URL name</text>
+  <text x="536" y="479">and shows the ingredients and steps.</text>
+  <path class="flow" d="M241 502V562"/>
+  <path class="flow" d="M610 502V534H374V562"/>
+  <path class="flow" d="M752 502V562"/>
+  <rect x="36" y="569" width="411" height="129" rx="16" fill="#ffe4d9"/>
+  <text x="58" y="606" class="title">Tap the heart</text>
+  <text x="58" y="637" class="path">app/favorite.tsx</text>
+  <text x="58" y="671">This browser saves the recipe ID.</text>
+  <rect x="514" y="569" width="410" height="129" rx="16" fill="#d9eeee"/>
+  <text x="536" y="606" class="title">Open original</text>
+  <text x="536" y="637" class="path">[id]/original/page.tsx</text>
+  <text x="536" y="671">Read the unchanged sample text.</text>
+  <rect x="36" y="730" width="888" height="58" rx="14" fill="#0a4043"/>
+  <text x="480" y="766" text-anchor="middle" style="fill:white;font-size:18px">Every screen shares the layout, navigation, type styles and artwork.</text>
+</svg>

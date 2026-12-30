@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="804" viewBox="0 0 960 804" role="img" aria-labelledby="title desc">
+  <title id="title">From a local website to a family app on two phones</title>
+  <desc id="desc">Phase one is a working prototype. Next verify read-only access to recipe subfolders, then build a private service and finally install the same app on iPhone and Android. Each stage has a check before proceeding.</desc>
+  <defs>
+    <style>
+      text{font:18px Arial,sans-serif;fill:#284f50}
+      .heading{font:bold 35px Georgia,serif;fill:#0a4043}
+      .label{font:bold 14px Arial,sans-serif;letter-spacing:2px;fill:#00696b}
+      .title{font:bold 23px Georgia,serif;fill:#0a4043}
+      .check{font:bold 17px Arial,sans-serif;fill:#00696b}
+      .num{font:bold 20px Arial,sans-serif;text-anchor:middle;fill:#0a4043}
+    </style>
+  </defs>
+  <rect width="960" height="804" fill="#fffaf0" rx="24"/>
+  <text x="38" y="44" class="label">02  /  PRODUCT ROADMAP</text>
+  <text x="36" y="92" class="heading">From this Mac to both phones</text>
+  <g transform="translate(804 18)" stroke="#00696b" stroke-width="3.5" fill="#d9eeee" stroke-linecap="round">
+    <rect x="49" y="13" width="43" height="76" rx="9" transform="rotate(10 70 50)"/>
+    <rect x="6" y="4" width="48" height="85" rx="10" fill="#fff" transform="rotate(-8 30 44)"/>
+    <path d="M19 44q-8-15 8-12l3 4q9-11 14-1 6 8-12 21Z" stroke="#db480b" fill="#ffa680"/>
+    <path d="M30 79h9M62 79l9 1"/>
+  </g>
+  <path stroke="#80c6c6" stroke-width="4" stroke-dasharray="6 7" d="M62 172V640"/>
+  <circle cx="62" cy="171" r="26" fill="#00696b"/>
+  <text x="62" y="178" class="num" style="fill:white">1</text>
+  <rect x="116" y="124" width="808" height="135" rx="16" fill="#d9eeee"/>
+  <text x="139" y="160" class="title">Local prototype</text>
+  <text x="899" y="159" text-anchor="end" class="label">BUILT</text>
+  <text x="139" y="195">Use sample data to design search, recipe cards and device favorites.</text>
+  <text x="139" y="230" class="check">Check   /   Find “Sunday chicken” and reopen a favorite after reloading.</text>
+  <circle cx="62" cy="326" r="25" fill="#ffe4d9" stroke="#ff8751" stroke-width="2"/>
+  <text x="62" y="333" class="num">2</text>
+  <rect x="116" y="279" width="808" height="135" rx="16" fill="#fff" stroke="#ffae86" stroke-width="2"/>
+  <text x="139" y="315" class="title">Read the recipe folders</text>
+  <text x="899" y="314" text-anchor="end" class="label" style="fill:#9a390f">NEXT</text>
+  <text x="139" y="350">List the subfolders in 1-RECIPES and read one file with viewer access.</text>
+  <text x="139" y="385" class="check">Check   /   Import once. An identical scan adds nothing and makes no AI calls.</text>
+  <circle cx="62" cy="481" r="25" fill="#fffaf0" stroke="#80c6c6" stroke-width="3"/>
+  <text x="62" y="488" class="num">3</text>
+  <rect x="116" y="434" width="808" height="135" rx="16" fill="#fff" stroke="#b7d7d1"/>
+  <text x="139" y="470" class="title">Launch a private family site</text>
+  <text x="899" y="469" text-anchor="end" class="label">PLANNED</text>
+  <text x="139" y="505">Add two accounts, a shared catalog, review tools and scheduled refreshes.</text>
+  <text x="139" y="540" class="check">Check   /   Both people can sign in. Visitors cannot open a card or its source.</text>
+  <circle cx="62" cy="636" r="25" fill="#fffaf0" stroke="#80c6c6" stroke-width="3"/>
+  <text x="62" y="643" class="num">4</text>
+  <rect x="116" y="589" width="808" height="135" rx="16" fill="#fff" stroke="#b7d7d1"/>
+  <text x="139" y="625" class="title">Install the app on both phones</text>
+  <text x="899" y="624" text-anchor="end" class="label">PLANNED</text>
+  <text x="139" y="660">Add home-screen icons, standalone launch and checkable cooking steps.</text>
+  <text x="139" y="695" class="check">Check   /   Launch, search, cook and return on a real iPhone and Android phone.</text>
+  <text x="480" y="770" text-anchor="middle">At every stage, save the code, compare screens, test the changes and review before merging.</text>
+</svg>
