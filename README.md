@@ -4,7 +4,13 @@
 
 [How the code works](#how-the-code-works) · [Mobile roadmap](#mobile-roadmap) · [Review interface changes](#review-interface-changes) · [Run locally](#open-on-this-mac)
 
-This public repository contains the software and five fictional sample recipes. The app runs locally. There is no automated importer, sign-in, background sync or paid model use. Keep real recipes, private screenshots, shared links and credentials out of Git.
+This public repository contains the software and five fictional sample recipes. The app runs locally. The private pilot stages a selected batch for review. There is no automatic publication, sign-in, background sync or paid model use. Keep real recipes, private screenshots, shared links and credentials out of Git.
+
+### Ten-recipe pilot
+
+[How the worker runs](worker/README.md) · [Local review on the configured Mac](http://127.0.0.1:3000/pilot) · [Review the pilot code](https://github.com/meredithbowman/psychic-potato/compare/feature/recipe-book-links...feature/ten-recipe-pilot)
+
+The pilot tested four Word files, four PDFs and two photos from separate folders. A repeat check reused all ten extractions. Drafts include human corrections and remain separate from the five public sample recipes. Only the empty report template is tracked here.
 
 ### What changed in the preview
 

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Import review · Family Recipes</title>
+<style>
+:root{color:#174749;background:#fffdf7;font:16px/1.5 system-ui,sans-serif;--teal:#00696b;--line:#cedfdb}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:5rem}
+main,header div{width:min(1150px,92%);margin:auto}
+header{padding:2rem 0;background:linear-gradient(112deg,#d9eeee,#fff6df 73%,#ffe4d9);border-bottom:1px solid var(--line)}
+small{font-weight:680;letter-spacing:.05em;color:var(--teal)}
+h1,h2,h3{margin:.25rem 0;font:600 1.6rem/1.2 Georgia,serif;color:#0a4043}
+h1{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.03em}
+h3{font-size:1.3rem;margin:1.25rem 0 .7rem}
+p{margin:.55rem 0}
+nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.45rem 0}
+button,select,input{border:1px solid #95bbb7;border-radius:2rem;padding:.7rem 1rem;min-height:48px;color:var(--teal);background:white;font:inherit;font-weight:620;max-width:100%;cursor:pointer}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2300696b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center;padding-right:2.8rem;height:3.1rem}
+input::placeholder{color:#52696a;opacity:1}
+input{font-weight:400;cursor:text;flex:1 1 11rem;min-width:0}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #be470c;outline-offset:3px}
+details{background:white;border:1px solid var(--line);border-radius:1rem;margin:.85rem 0;overflow-wrap:anywhere}
+summary{display:flex;align-items:center;gap:.8rem;padding:1.05rem 1.3rem;cursor:pointer;min-height:52px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:1.14rem;display:block;color:#083c40}
+summary span:first-child{margin-right:auto}
+summary span em{font-size:.91rem;font-style:normal;color:#4d6867}
+summary:after{content:'+';font:500 1.6rem system-ui;color:var(--teal)}
+details[open]>summary:after{content:'−'}
+.badge{white-space:nowrap;font-size:.82rem;font-weight:650;padding:.32rem .65rem;color:#005956;background:#d9eeee;border-radius:1rem}
+.issue{background:#ffe4d9;color:#943509}
+.flags{padding:.9rem 1.2rem;background:#fff1e8;border-left:4px solid #ff6826;color:#79300b;margin:0 1.25rem .6rem;border-radius:.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.2rem}
+.grid>div{min-width:0}
+li{margin-bottom:.5rem}
+ol,ul{padding-left:1.35rem}
+li::marker{color:var(--teal);font-weight:650}
+img{width:100%;height:auto;cursor:zoom-in}
+pre{white-space:pre-wrap;font:1.05rem/1.55 Georgia,serif;padding:1rem;background:#f9f6ed;border-radius:1rem}
+.source{border-left:1px solid var(--line);padding-left:1rem}
+.source p,.meta{font-size:.92rem;color:#4d6563}
+dialog{max-width:98vw;max-height:95vh;border:none;border-radius:1rem}
+dialog::backdrop{background:#082d32cc}
+dialog img{width:auto;max-width:none;cursor:zoom-out;display:block}
+dialog button{position:sticky;top:0;left:0}
+#count{color:#4d6563;font-size:.95rem}
+@media(max-width:760px){
+ header{padding:1.2rem 0}
+ .grid{grid-template-columns:1fr;padding:1rem}
+ .source{border-left:none;border-top:1px solid var(--line);padding:1rem 0 0}
+ nav{gap:.4rem;margin:1rem 0}
+ button,select{padding:.55rem .75rem}
+ nav select,nav input{flex:1 1 100%;width:100%}
+ summary{padding:.85rem .75rem;gap:.45rem}
+ summary b{font-size:1rem}
+ summary span em{font-size:.82rem}
+ .badge{padding:.25rem .5rem;font-size:.75rem}
+ .flags{margin:0 .75rem}
+}
+</style>
+<header><div>
+<small>FAMILY RECIPES &nbsp; / &nbsp; PRIVATE PILOT</small>
+<h1>Recipe review</h1>
+<p id="totals"></p>
+<p>These are unpublished drafts. Open a recipe to compare it with the source.</p>
+</div></header>
+<main>
+<nav aria-label="Filter drafts">
+<button data-group="all" aria-pressed="true">All</button>
+<button data-group="flagged" aria-pressed="false">Flagged</button>
+<button data-group="clear" aria-pressed="false">No flags</button>
+<select aria-label="Category"><option value="">All categories</option></select>
+<input type="search" aria-label="Search drafts" placeholder="Title, author or nickname">
+</nav>
+<p id="count" role="status"></p>
+<div id="cards"></div>
+</main>
+<dialog><button>Close image</button><img alt="Enlarged source page"></dialog>
+<script type="application/json" id="data">__PILOT_DATA__</script>
+<script>
+const cards=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const node=(parent,tag,text,cls)=>{
+ const child=document.createElement(tag);
+ if(text)child.textContent=text;
+ if(cls)child.className=cls;
+ parent.append(child);
+ return child;
+};
+const flagged=cards.filter(c=>c.flags.length).length;
+$('#totals').textContent=cards.length+' drafts · '+new Set(cards.map(c=>c.source.folder)).size+' folders · '+flagged+' flagged for review';
+let group='all';
+for(const name of [...new Set(cards.flatMap(c=>c.categories))].sort())node($('select'),'option',name);
+function card(c){
+ const det=node($('#cards'),'details');
+ const sum=node(det,'summary');
+ const title=node(sum,'span');
+ node(title,'b',c.title);
+ node(title,'em',c.categories.join(' · '));
+ node(sum,'span',c.flags.length?'Review':'No flags','badge'+(c.flags.length?' issue':''));
+ if(c.flags.length){
+   const box=node(det,'div',null,'flags');
+   node(box,'b','Check before importing');
+   c.flags.forEach(flag=>node(box,'p',flag));
+ }
+ const grid=node(det,'div',null,'grid'), left=node(grid,'div'),right=node(grid,'div',null,'source');
+ node(left,'small','DRAFT');
+ node(left,'h2',c.title);
+ node(left,'p',c.details||'');
+ node(left,'p','Author · '+c.author+' ('+c.authorBasis+')','meta');
+ if(c.credit)node(left,'p','Source credit · '+c.credit,'meta');
+ node(left,'p','Family nicknames · '+(c.nicknames.join(', ')||'None confirmed'),'meta');
+ node(left,'h3','Ingredients');
+ let list=node(left,'ul');
+ c.ingredients.forEach((line,i)=>{
+  if(c.ingredientGroups[i]){node(left,'strong',c.ingredientGroups[i]);list=node(left,'ul')}
+  node(list,'li',line);
+ });
+ node(left,'h3','Directions');
+ const steps=node(left,'ol');
+ c.steps.forEach(s=>node(steps,'li',s));
+ if(!c.steps.length)node(left,'p','Unknown · No directions on the source.');
+ if(c.notes.length)node(left,'h3','Notes');
+ c.notes.forEach(t=>node(left,'p',t));
+ node(right,'small','SOURCE');
+ node(right,'p',c.source.folder+' / '+c.source.filename);
+ node(right,'p',[c.source.location,c.source.modifiedDate,c.source.method].join(' · '));
+ if(c.image){
+  const img=node(right,'img');
+  img.src=c.image; img.alt='View source for '+c.title; img.tabIndex=0; img.setAttribute('role','button');
+  img.onclick=()=>{$('dialog img').src=img.src;$('dialog').showModal()};
+  img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
+ }else{
+  node(right,'p','Extracted source paragraphs');
+  node(right,'pre',c.evidence);
+ }
+ if(c.adjustedFields.length)node(right,'p','Manually adjusted after comparison · '+c.adjustedFields.join(', '));
+}
+function render(){
+ const q=$('input').value.trim().toLowerCase();
+ const selected=$('select').value;
+ const matches=cards.filter(c=>
+   (group==='all'||(group==='flagged')===Boolean(c.flags.length))&&
+   (!selected||c.categories.includes(selected))&&
+   [c.title,c.author,c.credit,...c.nicknames,...c.categories].some(x=>x.toLowerCase().includes(q)));
+ $('#cards').replaceChildren();
+ $('#count').textContent=matches.length+' of '+cards.length+' drafts · Flagged recipes first';
+ matches.sort((a,b)=>Number(!!b.flags.length)-Number(!!a.flags.length)||a.title.localeCompare(b.title)).forEach(card);
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ group=b.dataset.group;
+ for(const item of document.querySelectorAll('nav button'))item.setAttribute('aria-pressed',String(item===b));
+ render();
+};
+$('input').oninput=render;
+$('select').onchange=render;
+$('dialog button').onclick=$('dialog img').onclick=()=>$('dialog').close();
+render();
+</script>
+</html>
