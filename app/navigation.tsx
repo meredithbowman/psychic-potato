@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, House } from "lucide-react";
+import { BookOpen, Heart, House } from "lucide-react";
 
 export function Navigation() {
   const path = usePathname();
@@ -14,6 +14,10 @@ export function Navigation() {
       </Link>
       <Link className="navItem home" href="/" aria-current={path === "/" ? "page" : undefined}>
         <House aria-hidden size={20} />Home
+      </Link>
+      <Link className="navItem" href="/books" aria-label="Recipe Books" prefetch={false}
+        aria-current={path === "/books" ? "page" : undefined}>
+        <BookOpen aria-hidden size={21}/><span><span className="bookPrefix">Recipe </span>Books</span>
       </Link>
       <Link className="navItem" href="/favorites" aria-current={path === "/favorites" ? "page" : undefined}>
         <Heart aria-hidden size={21}/>Favorites

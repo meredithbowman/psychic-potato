@@ -1,10 +1,17 @@
 # Family Recipe Cookbook
 
-**Phase 1 · Local prototype** — Find a recipe by name, nickname or category, save it on this device, and read it while cooking. The working title in the app is **Family Recipes**.
+**Phase 2 · Read-only preview** — Find a sample recipe by name, nickname or category, save it on this device, and read it while cooking. Preview family categories and open individual PDF books on the configured Mac. The working title in the app is **Family Recipes**.
 
 [How the code works](#how-the-code-works) · [Mobile roadmap](#mobile-roadmap) · [Review interface changes](#review-interface-changes) · [Run locally](#open-on-this-mac)
 
-This public repository contains the software and five fictional sample recipes. The app runs locally. It has no Dropbox connection, sign-in, background sync or paid model calls. Keep real recipes, private screenshots, shared links and credentials out of Git.
+This public repository contains the software and five fictional sample recipes. The app runs locally. There is no automated importer, sign-in, background sync or paid model use. Keep real recipes, private screenshots, shared links and credentials out of Git.
+
+### What changed in the preview
+
+- [Family categories](app/categories/page.tsx) displays a manually reviewed folder map. Several Dropbox folders can appear under one website category. Hidden folders and loose documents stay out of the directory. The five searchable sample cards remain separate.
+- [Recipe Books](app/books/page.tsx) groups PDFs by section. Selecting a title opens [a local PDF route](app/books/%5Bid%5D/route.ts) that reads only the requested book or byte range. It never extracts book recipes. No books are prefetched.
+- The [local preview reader](lib/local-preview.ts) expects optional category and book metadata in the Git-excluded `.private/` directory. The local server keeps Dropbox addresses out of the browser. A fresh checkout has no private index. These routes show no private entries in production. Do not expose the development server to the network.
+- The shared viewer supported a manual folder listing and a single recipe read. The account connector could not list the share directly. Verify a supported read-only method for repeatable inventory and revision checks before building scheduled sync.
 
 ## How the code works
 
@@ -79,14 +86,14 @@ Add checkable ingredients and directions that survive switching apps. If offline
 | Original prototype | [Original phone](https://github.com/meredithbowman/psychic-potato/blob/f2332b93dd31b5fc0bed270af69911517fe856fc/previews/phone.png) | [Original desktop](https://github.com/meredithbowman/psychic-potato/blob/f2332b93dd31b5fc0bed270af69911517fe856fc/previews/desktop.png) |
 | Version you are reading | [Current phone](previews/phone.png) | [Current desktop](previews/desktop.png) |
 
-[Branch history](https://github.com/meredithbowman/psychic-potato/commits/feature/family-recipe-cookbook/) · [Changes since the prototype](https://github.com/meredithbowman/psychic-potato/compare/f2332b93dd31b5fc0bed270af69911517fe856fc...feature/family-recipe-cookbook) · [Compare with main](https://github.com/meredithbowman/psychic-potato/compare/main...feature/family-recipe-cookbook)
+[Branch history](https://github.com/meredithbowman/psychic-potato/commits/feature/recipe-book-links/) · [Changes since the prototype](https://github.com/meredithbowman/psychic-potato/compare/f2332b93dd31b5fc0bed270af69911517fe856fc...feature/recipe-book-links) · [Compare with main](https://github.com/meredithbowman/psychic-potato/compare/main...feature/recipe-book-links)
 
 For each future interface change, use this review process.
 
 1. Describe one user action to improve and the result to check. Start from the latest accepted app version.
 2. Make the change on a branch. Run the tests and capture the same sample screens at the same widths. The current home previews use 390 and 1440 CSS pixels.
 3. Commit the relevant code, tests and updated screenshots together. Git preserves the old images. Capturing new screenshots is a separate step from running the tests.
-4. Compare the screens side by side. Review the changed files and record the decision before merging. Until the prototype is accepted into `main`, it lives on `feature/family-recipe-cookbook`.
+4. Compare the screens side by side. Review the changed files and record the decision before merging. The original prototype lives on `feature/family-recipe-cookbook`. [Review the PDF and category changes separately](https://github.com/meredithbowman/psychic-potato/compare/feature/family-recipe-cookbook...feature/recipe-book-links).
 
 ## Open on this Mac
 

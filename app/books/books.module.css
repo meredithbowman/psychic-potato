@@ -1,0 +1,13 @@
+.library { max-width: 48rem }
+.header { border-radius: 1.2rem; background: var(--teal-pale); padding: 1.5rem clamp(1rem,4vw,2rem) }
+.header svg { color: var(--link); margin-bottom: .45rem }
+.header p { margin-top: .55rem }
+.library h2 { font-size: 1.4rem; margin: 1.7rem 0 .85rem }
+.library ul { list-style: none; padding: 0; margin: 0; background: white; border: 1px solid var(--rule); border-radius: 1rem }
+.library li + li { border-top: 1px solid var(--rule) }
+.library li a { display: flex; gap: .7rem; align-items: center; min-height: 4.2rem; padding: .7rem clamp(.65rem,3vw,1.15rem); border-radius: .85rem }
+.library li span { color: var(--ink); font-size: 1.055rem; font-weight: 650; margin-right: auto; overflow-wrap: anywhere }
+.library small { font-weight: 700; color: var(--accent); background: var(--orange-pale); padding: .2rem .45rem; border-radius: .4rem }
+@media (hover:hover) {
+  .library a:hover span { text-decoration: underline; text-underline-offset: 3px }
+}

@@ -1,0 +1,12 @@
+.directory p { margin: .6rem 0; line-height: 1.5 }
+.directory h1 + p { color: var(--link); font-weight: 650 }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; margin: 1.5rem 0; align-items: start }
+.groups details { background: white; border: 1px solid #c6e5dd; border-radius: .9rem }
+.groups summary { display: flex; gap: .75rem; align-items: center; min-height: 3.8rem; cursor: pointer; background: #e4f4ef; padding: .9rem; font-weight: 650; color: var(--ink); border-radius: .9rem; overflow-wrap: anywhere }
+.groups summary::-webkit-details-marker { display: none }
+.groups summary svg { color: var(--link) }
+.groups summary svg:last-child { margin-left: auto }
+.groups details[open] summary { border-radius: .9rem .9rem 0 0; background: var(--teal-pale) }
+.groups details[open] summary svg:last-child { transform: rotate(180deg) }
+.groups details div { padding: .25rem 1rem; overflow-wrap: anywhere }
+.groups strong { display: block; color: var(--ink) }

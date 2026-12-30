@@ -125,3 +125,49 @@ test.describe("phone", () => {
     await expect(page.getByRole("searchbox")).toHaveValue("");
   });
 });
+
+test("book links stay local and open only on request", async ({page, request}) => {
+  const loads: string[] = [];
+  page.on("request", req => {
+    if (new URL(req.url()).pathname.startsWith("/books/")) loads.push(req.method());
+  });
+  await page.setViewportSize({width:360,height:800});
+  await page.goto("/");
+  await page.getByRole("link",{name:"Recipe Books"}).click();
+  await expect(page.locator("h1")).toHaveText("Recipe Books");
+  await checkWidth(page);
+  const links = page.locator("article li a");
+  if (await links.count()) {
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", /^\/books\/[a-f0-9]{20}$/);
+      await expect(link).toHaveAttribute("target", "_blank");
+      expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+    }
+  } else {
+    await expect(page.getByText("No PDF links are available in this preview.")).toBeVisible();
+  }
+  expect(loads).toEqual([]);
+  expect((await page.content()).includes("rlkey=")).toBe(false);
+  const missing = await request.get("/books/unknown");
+  expect(missing.status()).toBe(404);
+  await page.locator(".back").click();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+});
+
+test("the local folder preview stays separate from sample recipes", async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto("/");
+  const directory = page.locator(".familyDirectory");
+  if (!(await directory.count())) {
+    await page.goto("/categories");
+    await expect(page.getByText("Family folders are unavailable in this preview.")).toBeVisible();
+    return;
+  }
+  const expected = Number((await directory.innerText()).match(/\d+/)?.[0]);
+  await directory.click();
+  await expect(page.locator("details")).toHaveCount(expected);
+  await page.locator("summary").first().click();
+  await expect(page.locator("details[open] p").first()).toBeVisible();
+  await checkWidth(page);
+  await expect(page.locator("a[href^='/recipes/']")).toHaveCount(0);
+});

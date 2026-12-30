@@ -15,11 +15,12 @@ type ViewProps = {
   recipes: Recipe[];
   categories: Category[];
   initialQuery?: string;
+  folderCount?: number;
   category?: Category;
   favorites?: boolean;
 };
 
-export default function CatalogView({recipes, categories, initialQuery = "", category, favorites}: ViewProps) {
+export default function CatalogView({recipes, categories, initialQuery = "", category, favorites, folderCount = 0}: ViewProps) {
   const [query, setQuery] = useState(initialQuery);
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLHeadingElement>(null);
@@ -100,6 +101,9 @@ export default function CatalogView({recipes, categories, initialQuery = "", cat
         </section>
         <aside aria-label="Recipe categories">
           <h2>Browse by category</h2>
+          {folderCount > 0 && <Link href="/categories" prefetch={false} className="familyDirectory">
+            <FolderClosed size={20} aria-hidden/>View all {folderCount} family categories<ChevronRight size={20} aria-hidden/>
+          </Link>}
           <div className="categories">
             {categories.map(item => <Link key={item.slug} href={"/categories/" + item.slug}
               aria-current={item.slug === category?.slug ? "page" : undefined}>
